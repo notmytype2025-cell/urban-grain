@@ -1282,7 +1282,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
           <div class="cof"><label>First Name *</label><input type="text" id="co-fn" placeholder="Arjun"/></div>
           <div class="cof"><label>Last Name *</label><input type="text" id="co-ln" placeholder="Kumar"/></div>
           <div class="cof"><label>Email *</label><input type="email" id="co-em" placeholder="you@email.com"/></div>
-          <div class="cof"><label>Phone * (10 digits)</label><input type="tel" id="co-ph" placeholder="98765 43210" maxlength="10"/></div>
+          <div class="cof"><label>Phone * (10 digits)</label><input type="tel" id="co-ph" placeholder="9876543210" maxlength="16" inputmode="numeric" oninput="this.value=this.value.replace(/[^0-9+ ]/g,'')"/></div>
         </div>
       </div>
       <div class="co-step">
@@ -1293,6 +1293,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
           <div class="cof"><label>City *</label><input type="text" id="co-cy" placeholder="Chennai"/></div>
           <div class="cof"><label>State *</label>
             <select id="co-st">
+              <option value="">Select state</option>
               <optgroup label="States">
                 <option>Andhra Pradesh</option><option>Arunachal Pradesh</option><option>Assam</option><option>Bihar</option><option>Chhattisgarh</option><option>Goa</option><option>Gujarat</option><option>Haryana</option><option>Himachal Pradesh</option><option>Jharkhand</option><option>Karnataka</option><option>Kerala</option><option>Madhya Pradesh</option><option>Maharashtra</option><option>Manipur</option><option>Meghalaya</option><option>Mizoram</option><option>Nagaland</option><option>Odisha</option><option>Punjab</option><option>Rajasthan</option><option>Sikkim</option><option>Tamil Nadu</option><option>Telangana</option><option>Tripura</option><option>Uttar Pradesh</option><option>Uttarakhand</option><option>West Bengal</option>
               </optgroup>
@@ -1301,7 +1302,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
               </optgroup>
             </select>
           </div>
-          <div class="cof"><label>PIN Code * (6 digits)</label><input type="text" id="co-pi" placeholder="600001" maxlength="6"/></div>
+          <div class="cof"><label>PIN Code * (6 digits)</label><input type="text" id="co-pi" placeholder="600001" maxlength="6" inputmode="numeric" oninput="this.value=this.value.replace(/\D/g,'')"/></div>
           <div class="cof"><label>Country</label><input type="text" value="India" readonly style="opacity:.6"/></div>
         </div>
       </div>
@@ -1403,6 +1404,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
 
 <script>
 'use strict';
+function esc(s){return String(s==null?'':s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');}
 /* ═══════════ SUPABASE ═══════════ */
 var SB_URL='https://jylkltzzrlzldrvmepkw.supabase.co';
 var SB_KEY='eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6Imp5bGtsdHp6cmx6bGRydm1lcGt3Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NzY3NjcwNDksImV4cCI6MjA5MjM0MzA0OX0.L0t3rJSzPPXFrsvW0Z9UxYOdHaUKHDVxER9pm_RKlec';
@@ -1472,6 +1474,8 @@ async function sbPatch(t,filter,updates){if(IS_PREVIEW)return{error:null};var ur
 /* ═══════════ PRODUCTS ═══════════ */
 var SIZES=['XS','S','M','L','XL','XXL'];
 var PRODS=[];
+var PRODS_STATE='loading';
+function emptyMsg(){var t=PRODS_STATE==='loading'?'LOADING...':PRODS_STATE==='error'?'COULD NOT LOAD PRODUCTS. PLEASE REFRESH.':'NO PRODUCTS YET';return'<p style="font-family:var(--fm);font-size:.65rem;color:var(--mid);padding:2rem">'+t+'</p>';}
 var curFilter='all';
 var FALLBACK=[
   {id:1,name:'Concrete Roots Hoodie',cat:'hoodie',price:2299,old:2899,tag:'NEW',clr:'CHARCOAL',desc:'Our signature heavyweight hoodie. Dropped shoulders, kangaroo pocket, ribbed cuffs.',oos:['XS'],image_url:null,images:[],colors:[]},
@@ -1522,23 +1526,25 @@ function renderLookbook(){
 
 function renderHome(){
   var el=document.getElementById('home-drops');
-  if(el)el.innerHTML=PRODS.map(prodCard).join('')||'<p style="font-family:var(--fm);font-size:.65rem;color:var(--mid);padding:2rem">NO PRODUCTS YET</p>';
+  if(el)el.innerHTML=PRODS.map(prodCard).join('')||emptyMsg();
   renderLookbook();
   updateHeroImage();
 }
 function renderShop(f){
   var el=document.getElementById('shop-grid');if(!el)return;
   var list=f==='all'?PRODS:PRODS.filter(function(p){return p.cat===f;});
-  el.innerHTML=list.map(prodCard).join('')||'<p style="font-family:var(--fm);font-size:.65rem;color:var(--mid);padding:2rem">NO PRODUCTS</p>';
+  el.innerHTML=list.map(prodCard).join('')||emptyMsg();
 }
 
-async function loadProducts(){
-  if(IS_PREVIEW){PRODS=FALLBACK;renderHome();renderShop('all');return;}
+async function loadProducts(force){
+  if(IS_PREVIEW){PRODS=FALLBACK;PRODS_STATE='ok';renderHome();renderShop(curFilter);return;}
+  if(PRODS_STATE==='ok'&&!force)return;
   try{
     var r=await sbSelect('products',{active:true});
-    PRODS=(r.data&&r.data.length)?r.data.map(mapRow):FALLBACK;
-  }catch(_){PRODS=FALLBACK;}
-  renderHome();renderShop('all');
+    if(r.error){PRODS_STATE='error';}
+    else{PRODS=r.data.map(mapRow);PRODS_STATE='ok';repriceCart();}
+  }catch(_){PRODS_STATE='error';}
+  renderHome();renderShop(curFilter);
 }
 
 function filterProd(c,b){curFilter=c;document.querySelectorAll('.flt').forEach(function(x){x.classList.remove('active');});if(b)b.classList.add('active');renderShop(c);}
@@ -1580,6 +1586,7 @@ function slideMove(dir){sliderIdx=Math.max(0,Math.min(sliderImages.length-1,slid
 function slideTo(i){sliderIdx=i;updateSlider();}
 
 /* ═══════════ STATE ═══════════ */
+var placing=false;
 var cart=[],shipCost=99,shipMethod='Standard Delivery',payMethod='card',discount=0,promoCode='';
 var curFilter='all',prevPage='shop';
 var pdpState={prod:null,size:null,qty:1,color:0,colorName:'Black'};
@@ -1723,20 +1730,20 @@ async function loadOrders(){
   var sorted=r.data.slice().sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
   el.innerHTML=sorted.map(function(o){
     var items=Array.isArray(o.items)?o.items:[];
-    var sum=items.map(function(i){return i.name+' ('+i.size+') x'+i.qty;}).join(', ');
+    var sum=items.map(function(i){return esc(i.name)+' ('+esc(i.size)+') x'+esc(i.qty);}).join(', ');
     var sc='status-'+(o.status||'placed');
     var dt=new Date(o.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
     var steps=['placed','accepted','processed','shipped','delivered'];var cur=steps.indexOf(o.status||'placed');var track='<div style="display:flex;justify-content:space-between;margin:.5rem 0">'+steps.map(function(s,i){var done=i<=cur;return'<div style="text-align:center;flex:1"><div style="width:20px;height:20px;border-radius:50%;margin:0 auto;background:'+(done?'#000':'#ccc')+'"></div><small style="font-size:.55rem;color:'+(done?'#000':'#999')+'">'+s.toUpperCase()+'</small></div>';}).join('')+'</div>';
     if(o.waybill||o.tracking_number){
-      var wb=o.waybill||o.tracking_number;
+      var wb=esc(o.waybill||o.tracking_number);
       track='<div style="background:var(--bg2);padding:.8rem 1.5rem;border-top:1px solid var(--border);font-family:var(--fm);font-size:.58rem;letter-spacing:.12em;color:var(--grain);display:flex;justify-content:space-between;align-items:center;"><span>TRACKING: '+wb+'</span><a href="https://www.delhivery.com/track/package/'+wb+'" target="_blank" style="color:var(--rust);text-decoration:none">TRACK →</a></div>';
     }
-    return'<div class="order-card"><div class="order-card-head"><span class="order-id">'+o.id+'</span><span class="order-date">'+dt+'</span><span class="order-status '+sc+'">'+(o.status||'placed').toUpperCase()+'</span></div><div class="order-card-body"><div class="order-items-list">'+(sum||'—')+'</div><div class="order-total-line">TOTAL: ₹'+(o.total||0).toLocaleString('en-IN')+' · '+(o.shipping_method||'Standard')+'</div></div>'+track+'</div>';
+    return'<div class="order-card"><div class="order-card-head"><span class="order-id">'+esc(o.id)+'</span><span class="order-date">'+dt+'</span><span class="order-status '+sc+'">'+(o.status||'placed').toUpperCase()+'</span></div><div class="order-card-body"><div class="order-items-list">'+(sum||'—')+'</div><div class="order-total-line">TOTAL: ₹'+(o.total||0).toLocaleString('en-IN')+' · '+(o.shipping_method||'Standard')+'</div></div>'+track+'</div>';
   }).join('');
 }
 
 async function saveOrderWithPayment(orderId,rzpId,total){
-  await sbInsert('orders',{
+  return await sbInsert('orders',{
     id:orderId,
     customer_email:currentUser?currentUser.email:document.getElementById('co-em').value,
     customer_id:currentUser?currentUser.id:null,
@@ -1833,7 +1840,8 @@ async function submitReview(){
   var text=document.getElementById('rev-text').value.trim();
   if(!name||!text){showToast('Please fill in your name and review.');return;}
   if(!pdpState.prod)return;
-  await sbInsert('reviews',{product_id:pdpState.prod.id,user_id:currentUser.id,author_name:name,rating:currentRating,review_text:text,created_at:new Date().toISOString()});
+  var rr=await sbInsert('reviews',{product_id:pdpState.prod.id,user_id:currentUser.id,author_name:name,rating:currentRating,review_text:text,created_at:new Date().toISOString()});
+  if(rr&&rr.error){showToast('Could not submit review. Please try again.');return;}
   document.getElementById('rev-name').value='';document.getElementById('rev-text').value='';
   currentRating=0;document.querySelectorAll('#starSelect span').forEach(function(s){s.classList.remove('active');});
   showToast('Review submitted!');loadReviews(pdpState.prod.id);
@@ -1845,16 +1853,20 @@ async function loadReviews(productId){
   if(!reviews.length){list.innerHTML='';return;}
   reviews.sort(function(a,b){return new Date(b.created_at)-new Date(a.created_at);});
   list.innerHTML=reviews.map(function(rv){
-    var stars='★'.repeat(rv.rating||5)+'☆'.repeat(5-(rv.rating||5));
+    var rt=Math.max(1,Math.min(5,parseInt(rv.rating)||5));var stars='★'.repeat(rt)+'☆'.repeat(5-rt);
     var date=new Date(rv.created_at).toLocaleDateString('en-IN',{day:'2-digit',month:'short',year:'numeric'});
-    return'<div class="rev-item"><div class="rev-item-head"><span class="rev-item-author">'+rv.author_name+'</span><span class="rev-item-date">'+date+'</span></div><div class="rev-item-stars">'+stars+'</div><div class="rev-item-text">"'+rv.review_text+'"</div></div>';
+    return'<div class="rev-item"><div class="rev-item-head"><span class="rev-item-author">'+esc(rv.author_name)+'</span><span class="rev-item-date">'+date+'</span></div><div class="rev-item-stars">'+stars+'</div><div class="rev-item-text">"'+esc(rv.review_text)+'"</div></div>';
   }).join('');
 }
 
 /* ═══════════ CART ═══════════ */
 function removeFromCart(key){cart=cart.filter(function(x){return x.key!==key;});updateCart();}
 function changeQty(key,d){var i=cart.find(function(x){return x.key===key;});if(!i)return;i.qty+=d;if(i.qty<=0)cart=cart.filter(function(x){return x.key!==key;});updateCart();}
+function saveCart(){try{localStorage.setItem('rang_cart',JSON.stringify(cart));}catch(_){}}
+function loadCart(){try{var s=JSON.parse(localStorage.getItem('rang_cart')||'[]');if(Array.isArray(s))cart=s.filter(function(i){return i&&i.key&&i.price>=0&&i.qty>0;}).slice(0,30);}catch(_){}}
+function repriceCart(){if(!cart.length)return;cart=cart.filter(function(i){if(i.isVault)return true;var p=PRODS.find(function(x){return String(x.id)===String(i.productId||i.id);});if(!p)return false;i.price=p.price;i.name=p.name;if(p.image_url)i.image_url=p.image_url;return true;});updateCart();}
 function updateCart(){
+  saveCart();
   var sub=cart.reduce(function(s,i){return s+i.price*i.qty;},0);
   var count=cart.reduce(function(s,i){return s+i.qty;},0);
   var ship=sub>=1299?0:99;
@@ -1960,20 +1972,21 @@ async function placeOrder(){
   var fn=document.getElementById('co-fn').value.trim();
   var ln=document.getElementById('co-ln').value.trim();
   var email=document.getElementById('co-em').value.trim();
-  var phone=document.getElementById('co-ph').value.trim();
+  var phone=document.getElementById('co-ph').value.replace(/\D/g,'');if(phone.length===12&&phone.indexOf('91')===0)phone=phone.slice(2);var stSel=document.getElementById('co-st').value;
   var a1=document.getElementById('co-a1').value.trim();
   var city=document.getElementById('co-cy').value.trim();
   var pin=document.getElementById('co-pi').value.trim();
   /* highlight errors */
-  [['co-fn',!fn],['co-ln',!ln],['co-em',!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],['co-ph',!phone||phone.length<10],['co-a1',!a1],['co-cy',!city],['co-pi',!pin||pin.length!==6]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el){el.classList.toggle('error',pair[1]);}});
+  [['co-fn',!fn],['co-ln',!ln],['co-em',!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)],['co-ph',!/^[6-9]\d{9}$/.test(phone)],['co-a1',!a1],['co-cy',!city],['co-pi',!pin||pin.length!==6]].forEach(function(pair){var el=document.getElementById(pair[0]);if(el){el.classList.toggle('error',pair[1]);}});
   if(!fn){showToast('Please enter your first name.');document.getElementById('co-fn').focus();return;}
   if(!ln){showToast('Please enter your last name.');document.getElementById('co-ln').focus();return;}
   if(!email||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showToast('Please enter a valid email address.');document.getElementById('co-em').focus();return;}
-  if(!phone||phone.length<10){showToast('Please enter a valid 10-digit phone number.');document.getElementById('co-ph').focus();return;}
+  if(!/^[6-9]\d{9}$/.test(phone)){showToast('Please enter a valid 10-digit mobile number.');document.getElementById('co-ph').focus();return;}
   if(!a1){showToast('Please enter your address.');document.getElementById('co-a1').focus();return;}
   if(!city){showToast('Please enter your city.');document.getElementById('co-cy').focus();return;}
   if(!pin||pin.length!==6){showToast('Please enter a valid 6-digit PIN code.');document.getElementById('co-pi').focus();return;}
-  var orderId='RANG-'+Math.floor(100000+Math.random()*900000);
+  if(!stSel){showToast('Please select your state.');document.getElementById('co-st').focus();return;}
+  var orderId='RANG-'+Date.now().toString(36).toUpperCase().slice(-6)+Math.floor(10+Math.random()*90);
   var name=(fn+' '+ln).trim();
   /* preview mode */
   if(IS_PREVIEW){
@@ -1986,6 +1999,7 @@ async function placeOrder(){
   if(typeof Razorpay==='undefined'){showToast('Payment gateway loading. Please try again.');return;}
 
   /* call serverless function to get server-calculated amount and Razorpay order_id */
+  if(placing)return;placing=true;
   var serverResp,serverTotal;
   try{
     showToast('Verifying order...');
@@ -1996,9 +2010,9 @@ async function placeOrder(){
       body:JSON.stringify({cartItems:cartItems,promo:promoCode,receipt:orderId})
     });
     serverResp=await r.json();
-    if(!r.ok||serverResp.error){showToast('Order error: '+(serverResp.error||'Please try again.'));return;}
+    if(!r.ok||serverResp.error){var em=serverResp.error;if(em&&typeof em==='object')em=em.description||'';placing=false;showToast('Order error: '+(em||'Please try again.'));return;}
     serverTotal=serverResp.amount;
-  }catch(e){showToast('Could not verify order. Please try again.');return;}
+  }catch(e){placing=false;showToast('Could not verify order. Please try again.');return;}
 
   var options={
     key:RZP_KEY,
@@ -2008,23 +2022,27 @@ async function placeOrder(){
     name:'RANG',description:'Order '+orderId,
     prefill:{name:name,email:email,contact:phone},
     notes:{order_id:orderId},theme:{color:'#b5451b'},
-    modal:{ondismiss:function(){showToast('Payment cancelled.');}},
+    modal:{ondismiss:function(){placing=false;showToast('Payment cancelled.');}},
     handler:async function(response){
-      await saveOrderWithPayment(orderId,response.razorpay_payment_id,serverTotal);
-      await sendOrderEmail(orderId,email,cart.slice(),serverTotal);
+      var items=cart.slice();
       var a2=document.getElementById('co-a2')?document.getElementById('co-a2').value:'';
       var state=document.getElementById('co-st')?document.getElementById('co-st').value:'';
-      var waybill=await createDelhiveryShipment(orderId,name,phone,a1+(a2?' '+a2:''),city,state,pin,cart.slice(),serverTotal);
+      var saved=await saveOrderWithPayment(orderId,response.razorpay_payment_id,serverTotal);
+      if(saved&&saved.error)saved=await saveOrderWithPayment(orderId,response.razorpay_payment_id,serverTotal);
       var wrapEl=document.getElementById('coWrap');
       if(wrapEl)wrapEl.classList.remove('visible');
+      var okSub=document.querySelector('.ok-sub');
+      if(okSub)okSub.textContent=(saved&&saved.error)?'Payment received (ID: '+response.razorpay_payment_id+'), but we could not save your order. Please screenshot this and contact us.':'Payment successful. Your order is confirmed and being packed.';
       document.getElementById('orderOk').style.display='block';
       document.getElementById('okId').textContent='ORDER #'+orderId;
-      cart=[];discount=0;promoCode='';updateCart();
-      showToast(waybill?'Order confirmed! AWB: '+waybill:'Payment successful! Order confirmed. ✓');
+      cart=[];discount=0;promoCode='';updateCart();placing=false;
+      showToast('Payment successful! ✓');
+      sendOrderEmail(orderId,email,items,serverTotal);
+      createDelhiveryShipment(orderId,name,phone,a1+(a2?' '+a2:''),city,state,pin,items,serverTotal).then(function(wb){if(wb)showToast('Shipment created. AWB: '+wb);});
     }
   };
   try{var rzp=new Razorpay(options);rzp.on('payment.failed',function(r){showToast('Payment failed: '+(r.error.description||'Please try again.'));});rzp.open();}
-  catch(e){showToast('Payment error. Please try again.');}
+  catch(e){placing=false;showToast('Payment error. Please try again.');}
 }
 
 /* ═══════════ NAVIGATION ═══════════ */
@@ -2043,10 +2061,14 @@ function switchAccTab(tab,btn){document.querySelectorAll('.acc-tab').forEach(fun
 function toggleMob(){document.getElementById('mobMenu').classList.toggle('open');}
 
 /* ═══════════ FORMS ═══════════ */
-async function handleNL(e){e.preventDefault();var em=e.target.querySelector('input[type=email]').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showToast('Please enter a valid email address.');return;}await sbUpsert('newsletter_subscribers',{email:em});showToast("You're in! Welcome to the RANG fam.");e.target.reset();}
+async function handleNL(e){e.preventDefault();var em=e.target.querySelector('input[type=email]').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showToast('Please enter a valid email address.');return;}var nr=await sbUpsert('newsletter_subscribers',{email:em});if(nr&&nr.error){showToast('Could not subscribe. Please try again.');return;}showToast("You're in! Welcome to the RANG fam.");e.target.reset();}
 async function handleContact(e){
   e.preventDefault();
-  await sbInsert('contact_messages',{name:document.getElementById('cf-fn').value+' '+document.getElementById('cf-ln').value,email:document.getElementById('cf-em').value,subject:document.getElementById('cf-sub').value,message:document.getElementById('cf-msg').value});
+  var btn=e.target.querySelector('button[type=submit]');
+  if(btn){btn.disabled=true;btn.textContent='SENDING...';}
+  var r=await sbInsert('contact_messages',{name:document.getElementById('cf-fn').value+' '+document.getElementById('cf-ln').value,email:document.getElementById('cf-em').value,subject:document.getElementById('cf-sub').value,message:document.getElementById('cf-msg').value});
+  if(btn){btn.disabled=false;btn.textContent='SEND MESSAGE →';}
+  if(r&&r.error){showToast('Could not send. Please try again.');return;}
   document.getElementById('fSuccess').style.display='block';
   ['cf-fn','cf-ln','cf-em','cf-msg'].forEach(function(id){document.getElementById(id).value='';});
   setTimeout(function(){document.getElementById('fSuccess').style.display='none';},5000);
@@ -2352,7 +2374,7 @@ function doSearch(q){
   if(!matches.length){res.innerHTML='<span style="font-family:var(--fm);font-size:.55rem;letter-spacing:.12em;color:var(--mid)">NO RESULTS</span>';return;}
   res.innerHTML=matches.map(function(p){
     return'<button onclick="closeSearch();openProd(\''+p.id+'\')" style="font-family:var(--fm);font-size:.58rem;letter-spacing:.1em;background:var(--bg2);border:1px solid var(--border);padding:.4rem .8rem;cursor:pointer;color:var(--black)">'
-      +p.name+(p.cat?' <span style="color:var(--mid)">'+p.cat.toUpperCase()+'</span>':'')+'</button>';
+      +esc(p.name)+(p.cat?' <span style="color:var(--mid)">'+esc(p.cat.toUpperCase())+'</span>':'')+'</button>';
   }).join('');
 }
 
@@ -2468,11 +2490,12 @@ function vqsAddToCart(){
 function vaultCardClick(id){openVPDP(id);}
 function vaultAddToCart(id){openVPDP(id);}
 
-function handleVaultNL(e){
+async function handleVaultNL(e){
   e.preventDefault();
   var em=e.target.querySelector('input[type=email]').value.trim();
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showToast('Please enter a valid email.');return;}
-  sbUpsert('newsletter_subscribers',{email:em});
+  var vr=await sbUpsert('newsletter_subscribers',{email:em});
+  if(vr&&vr.error){showToast('Could not subscribe. Please try again.');return;}
   showToast('⬡ You\'re on the Vault list. First to know.');
   e.target.reset();
 }
@@ -2632,7 +2655,9 @@ function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.te
 document.addEventListener('DOMContentLoaded',function(){
   var te=document.getElementById('tickerEl');
   if(te){var items=['NEW DROP — RANG','FREE SHIPPING OVER ₹1299','RANG SS26 COLLECTION','MADE IN INDIA'];var all=items.concat(items).map(function(t){return'<span class="tick-item">'+t+'</span>';}).join('');te.innerHTML=all+all;}
-  PRODS=FALLBACK;renderHome();renderShop('all');
+  PRODS=IS_PREVIEW?FALLBACK:[];renderHome();renderShop('all');
+  loadCart();updateCart();
+  document.addEventListener('keydown',function(e){if(e.key!=='Escape')return;closeAuth();closeSearch();closePolBtn();closeSG();vpdpCloseSG();closeVQS();var cs=document.getElementById('cSide');if(cs&&cs.classList.contains('open'))toggleCart();});
   loadProducts();
   checkResetLink();
   initAuth().then(function(){setTimeout(startRealtime,1500);});
