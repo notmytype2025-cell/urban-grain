@@ -3,12 +3,12 @@
 <head>
 <meta charset="UTF-8"/>
 <meta name="viewport" content="width=device-width,initial-scale=1.0"/>
-<title>FADE | Streetwear & Fashion</title>
-<meta name="description" content="Official website for FADE. Discover the latest in premium streetwear, cargos, and tees."/>
-<meta name="keywords" content="FADE, Indian streetwear, Chennai streetwear, limited drop clothing, hoodies India"/>
+<title>RANG | Streetwear & Fashion</title>
+<meta name="description" content="Official website for RANG. Discover the latest in premium streetwear, cargos, and tees."/>
+<meta name="keywords" content="RANG, Indian streetwear, Chennai streetwear, limited drop clothing, hoodies India"/>
 <meta name="robots" content="index, follow"/>
 <meta name="google-site-verification" content="myr0AKW7BvarjPJZrbHHflYsWqxOWotYmYDAQbrrE2E"/>
-<meta property="og:title" content="FADE — Indian Streetwear"/>
+<meta property="og:title" content="RANG — Indian Streetwear"/>
 <meta property="og:description" content="Limited drops. Real quality. Made in India."/>
 <meta property="og:url" content="https://urban-grain.netlify.app"/>
 <meta property="og:type" content="website"/>
@@ -19,8 +19,8 @@
 <meta name="theme-color" content="#b5451b"/>
 <meta name="mobile-web-app-capable" content="yes"/>
 <meta name="apple-mobile-web-app-capable" content="yes"/>
-<meta name="apple-mobile-web-app-title" content="FADE"/>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"FADE","url":"https://fade07.netlify.app","description":"FADE is an Indian streetwear brand from Chennai.","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"}}</script>
+<meta name="apple-mobile-web-app-title" content="RANG"/>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"ClothingStore","name":"RANG","url":"https://fade07.netlify.app","description":"RANG is an Indian streetwear brand from Chennai.","address":{"@type":"PostalAddress","addressLocality":"Chennai","addressRegion":"Tamil Nadu","addressCountry":"IN"}}</script>
 <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
@@ -35,14 +35,14 @@
   --fm:'Courier New',Courier,monospace;
 }
 /* ═══ VAULT PDP ═══ */
-.vpdp{background:#0a0a0a;color:#f0ece4;min-height:100vh;padding-top:0!important}
-.vpdp-back{font-family:var(--fm);font-size:.55rem;letter-spacing:.2em;color:rgba(240,236,228,.4);background:none;border:none;cursor:pointer;padding:1.5rem 2.5rem;display:flex;align-items:center;gap:.6rem;transition:color .2s}
+.vpdp{background:#0a0a0a;color:#f0ece4;min-height:100vh;padding-top:72px}
+.vpdp-back{font-family:var(--fm);font-size:.55rem;letter-spacing:.2em;color:rgba(240,236,228,.4);background:none;border:none;cursor:pointer;padding:.3rem 0;display:flex;align-items:center;gap:.6rem;transition:color .2s}
 .vpdp-back:hover{color:var(--rust)}
 .vpdp-back::before{content:'←'}
-.vpdp-wrap{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 144px)}
+.vpdp-wrap{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 118px);min-height:520px}
 .vpdp-gallery{position:relative;overflow:hidden;background:#0f0f0f;height:100%}
-.vpdp-gallery-main{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.vpdp-gallery-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:10rem;color:rgba(181,69,27,.07);background:linear-gradient(160deg,#141414 0%,#0a0a0a 100%)}
+.vpdp-gallery-main{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.vpdp-gallery-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:clamp(3.5rem,18vw,10rem);color:rgba(181,69,27,.07);background:linear-gradient(160deg,#141414 0%,#0a0a0a 100%)}
 #vpdp-img-wrap{position:absolute;inset:0;overflow:hidden;background:#0f0f0f}
 .vpdp-info{padding:2.5rem 2rem;overflow-y:auto;height:100%;box-sizing:border-box;border-left:1px solid rgba(240,236,228,.06);display:flex;flex-direction:column}
 .vpdp-badge-pos{position:absolute;top:1.5rem;left:1.5rem;font-family:var(--fm);font-size:.48rem;letter-spacing:.28em;padding:.38rem .75rem;border:1px solid}
@@ -82,14 +82,6 @@
 .vpdp-acc-body{font-size:.78rem;color:rgba(240,236,228,.45);line-height:1.85;max-height:0;overflow:hidden;transition:max-height .35s ease,padding .3s}
 .vpdp-acc-body.open{max-height:300px;padding-bottom:1rem}
 .vpdp-numbered{font-family:var(--fm);font-size:.5rem;letter-spacing:.2em;color:rgba(240,236,228,.25);margin-top:auto;padding-top:1.5rem;border-top:1px solid rgba(240,236,228,.06)}
-@media(max-width:768px){
-  .pdp-grid{grid-template-columns:1fr;height:auto}
-  .pdp-gallery{height:100vw}
-  .pdp-info{height:auto;padding:1.5rem;overflow-y:visible}
-  .vpdp-wrap{grid-template-columns:1fr;height:auto}
-  .vpdp-gallery{height:100vw}
-  .vpdp-info{height:auto;padding:1.5rem;overflow-y:visible}
-}
 
 /* vault PDP topbar */
 .vpdp-topbar{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:.8rem 2rem;border-bottom:1px solid rgba(240,236,228,.07);background:#0a0a0a;position:sticky;top:72px;z-index:50}
@@ -114,7 +106,7 @@
 .vpdp-sg-table td:not(:first-child){text-align:center}
 .vpdp-sg-table tr:nth-child(even){background:rgba(240,236,228,.03)}
 
-/* ═══ FADE INTRO ANIMATION ═══ */
+/* ═══ RANG INTRO ANIMATION ═══ */
 #fade-intro{position:fixed;inset:0;background:#0a0a0a;z-index:99999;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1.5rem;pointer-events:none}
 #fade-intro.done{opacity:0;pointer-events:none;transition:opacity .6s ease .2s}
 .fi-word{display:flex;gap:0;overflow:hidden}
@@ -279,7 +271,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:grid;grid-template-c
 .btn-o:hover{border-color:var(--rust);color:var(--rust)}
 .hero-right{background:var(--bg3);display:flex;align-items:center;justify-content:center;position:relative;overflow:hidden}
 .hero-visual{width:240px;height:320px;border:1px solid var(--border);position:relative;overflow:hidden;cursor:pointer}
-.hero-visual::before{content:'UG';font-family:var(--fd);font-size:9rem;color:rgba(181,69,27,.08);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
+.hero-visual::before{content:'RANG';font-family:var(--fd);font-size:9rem;color:rgba(181,69,27,.08);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%)}
 .hero-visual-tag{font-family:var(--fm);font-size:.55rem;color:var(--rust);letter-spacing:.2em;text-transform:uppercase;position:absolute;bottom:1.2rem;left:1.2rem;z-index:2;background:rgba(245,241,234,.9);padding:.2rem .5rem}
 .hero-banner-row{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:8px;align-items:center;padding:1.5rem 0.75rem;min-height:calc(100vh - 72px)}
 .hero-product-col{display:flex;flex-direction:column;gap:8px}
@@ -342,7 +334,7 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:grid;grid-template-c
 .rev-text{font-size:.85rem;font-weight:300;color:var(--grain);line-height:1.8;margin-bottom:1.2rem;font-style:italic}
 .rev-author{font-family:var(--fm);font-size:.58rem;letter-spacing:.18em;color:var(--mid);text-transform:uppercase}
 .nl-wrap{background:var(--mud);padding:6rem 3rem;text-align:center;position:relative;overflow:hidden}
-.nl-wrap::before{content:'FADE';font-family:var(--fd);font-size:15rem;color:rgba(181,69,27,.06);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
+.nl-wrap::before{content:'RANG';font-family:var(--fd);font-size:15rem;color:rgba(181,69,27,.06);position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);white-space:nowrap;pointer-events:none}
 .nl-inner{position:relative;z-index:2;max-width:520px;margin:0 auto}
 .nl-form{display:flex;max-width:400px;margin:2rem auto 0}
 .nl-form input{flex:1;font-family:var(--fm);font-size:.65rem;padding:.9rem 1rem;background:rgba(245,241,234,.1);border:1px solid rgba(245,241,234,.2);border-right:none;color:#f5f1ea;outline:none}
@@ -358,14 +350,14 @@ nav{position:fixed;top:0;left:0;right:0;z-index:900;display:grid;grid-template-c
 /* PRODUCT PAGE */
 .pdp-back{font-family:var(--fm);font-size:.6rem;letter-spacing:.2em;text-transform:uppercase;color:var(--grain);cursor:pointer;display:flex;align-items:center;gap:.5rem;padding:1.2rem 3rem;border-bottom:1px solid var(--border);background:var(--bg2);width:100%;border:none;transition:color .2s}
 .pdp-back:hover{color:var(--rust)}
-.pdp-grid{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 72px)}
+.pdp-grid{display:grid;grid-template-columns:1fr 1fr;height:calc(100vh - 122px);min-height:520px}
 /* GALLERY */
 .pdp-gallery{position:relative;overflow:hidden;background:var(--bg2);height:100%}
 .slider-wrap{position:absolute;inset:0;overflow:hidden}
 .slider-track{position:absolute;inset:0;display:flex;transition:transform .4s cubic-bezier(.4,0,.2,1)}
 .slide{min-width:100%;height:100%;flex-shrink:0;position:relative;overflow:hidden;background:var(--bg2)}
-.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block}
-.slide-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:10rem;color:rgba(90,70,50,.1)}
+.slide img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;object-position:center;display:block}
+.slide-placeholder{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-family:var(--fd);font-size:clamp(3.5rem,18vw,10rem);color:rgba(90,70,50,.1)}
 .slider-btn{position:absolute;top:50%;transform:translateY(-50%);z-index:10;width:40px;height:40px;background:rgba(245,241,234,.92);border:1px solid var(--border);border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;font-size:1rem;color:var(--black);transition:all .2s;backdrop-filter:blur(4px)}
 .slider-btn:hover{background:var(--rust);color:#fff;border-color:var(--rust)}
 .slider-prev{left:1rem}
@@ -667,16 +659,43 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
   .about-stats-bar{grid-template-columns:1fr 1fr}.feat-bar{grid-template-columns:1fr 1fr}
   .footer-top{grid-template-columns:1fr}.about-values{grid-template-columns:1fr}
 }
+
+/* ═══ PHONE: product pages (kept last so they win) ═══ */
+@media(max-width:560px){.vpdp-topbar-brand{display:none}.vpdp-topbar{grid-template-columns:1fr;padding:.8rem 1.2rem}}
+@media(max-width:768px){
+  .pdp-grid{grid-template-columns:1fr;height:auto;min-height:0}
+  .pdp-gallery{height:auto;aspect-ratio:3/4}
+  .pdp-info{height:auto;padding:1.5rem;overflow:visible}
+  .vpdp-wrap{grid-template-columns:1fr;height:auto;min-height:0}
+  .vpdp-gallery{height:auto;aspect-ratio:3/4}
+  .vpdp-info{height:auto;padding:1.5rem;overflow:visible;border-left:none}
+}
+@media(max-width:900px){.cog2{grid-template-columns:minmax(0,1fr)}.cof.full{grid-column:auto}.cof input,.cof select{width:100%;max-width:100%;box-sizing:border-box}}
+/* shop grid padding + card placeholder size */
+.shop-grid-wrap{padding:2rem 3rem;background:var(--bg)}
+.prod-img-text{font-size:clamp(1.6rem,6vw,3.5rem)!important}
+@media(max-width:560px){
+  .shop-grid-wrap{padding:1rem 8px}
+  .sec .grid-4,.sec .grid-3{margin:0 -6px}
+}
+/* closed panels must not leak shadow or be focusable */
+.cart-side{box-shadow:none;visibility:hidden;transition:right .35s cubic-bezier(.4,0,.2,1),visibility 0s linear .35s}
+.cart-side.open{box-shadow:-8px 0 40px rgba(0,0,0,.08);visibility:visible;transition:right .35s cubic-bezier(.4,0,.2,1),visibility 0s}
+.vqs-drawer{visibility:hidden;transition:bottom .35s cubic-bezier(.4,0,.2,1),visibility 0s linear .35s}
+.vqs-drawer.open{visibility:visible;transition:bottom .35s cubic-bezier(.4,0,.2,1),visibility 0s}
+/* vault button text stays on one line */
+.vault-enter-btn{white-space:nowrap}
+@media(max-width:560px){.vault-enter-btn{padding:1rem 1.6rem;font-size:.85rem;letter-spacing:.15em}}
 </style>
 </head>
 <body>
-<!-- FADE INTRO ANIMATION -->
+<!-- RANG INTRO ANIMATION -->
 <div id="fade-intro">
   <div class="fi-word">
-    <span class="fi-letter">F</span>
+    <span class="fi-letter">R</span>
     <span class="fi-letter">A</span>
-    <span class="fi-letter">D</span>
-    <span class="fi-letter">E</span>
+    <span class="fi-letter">N</span>
+    <span class="fi-letter">G</span>
   </div>
   <div class="fi-line" id="fi-line"></div>
   <div class="fi-sub" id="fi-sub">STREETWEAR · MADE IN INDIA</div>
@@ -686,7 +705,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
   <div class="nav-left">
     <button class="hamburger" onclick="toggleMob()"><span></span><span></span><span></span></button>
   </div>
-  <span class="logo" onclick="goPage('home')">FADE</span>
+  <span class="logo" onclick="goPage('home')">RANG</span>
   <div class="nav-right">
     <button class="nav-icon-btn" id="btnSearch" onclick="toggleSearch()" title="Search">
       <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
@@ -731,7 +750,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     <button class="modal-close-x" onclick="closeAuth()">✕</button>
     <div id="fmLogin">
       <h2>WELCOME BACK</h2>
-      <p class="modal-sub">Sign in to your FADE account.</p>
+      <p class="modal-sub">Sign in to your RANG account.</p>
       <div class="mf"><label>Email</label><input type="email" id="lEmail" placeholder="you@email.com"/></div>
       <div class="mf"><label>Password</label><input type="password" id="lPass" placeholder="••••••••"/></div>
       <div class="modal-err" id="lErr"></div>
@@ -752,9 +771,17 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     <span onclick="openAuth('login')" style="cursor:pointer">← Back to Sign In</span>
   </p>
 </div>
+    <div id="fmReset" style="display:none">
+      <h2>NEW PASSWORD</h2>
+      <p class="modal-sub">Type a new password for your account.</p>
+      <div class="mf"><label>New password (min 6 chars)</label><input type="password" id="rPass" placeholder="••••••••"/></div>
+      <div class="mf"><label>Confirm password</label><input type="password" id="rPass2" placeholder="••••••••"/></div>
+      <div class="modal-err" id="rErr"></div>
+      <button class="btn-p" style="width:100%;margin-top:.5rem" onclick="doResetPassword()">SAVE PASSWORD</button>
+    </div>
     <div id="fmSignup" style="display:none">
-      <h2>JOIN THE GRAIN</h2>
-      <p class="modal-sub">Create your FADE account.</p>
+      <h2>JOIN RANG</h2>
+      <p class="modal-sub">Create your RANG account.</p>
       <div class="mf"><label>Full Name</label><input type="text" id="sName" placeholder="Arjun Kumar"/></div>
       <div class="mf"><label>Email</label><input type="email" id="sEmail" placeholder="you@email.com"/></div>
       <div class="mf"><label>Phone</label><input type="tel" id="sPhone" placeholder="+91 98765 43210"/></div>
@@ -771,7 +798,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
 
   <!-- GATE SCREEN -->
   <div class="vault-gate" id="vaultGate">
-    <div class="vault-gate-eyebrow">FADE · VAULT</div>
+    <div class="vault-gate-eyebrow">RANG · VAULT</div>
     <h1 class="vault-gate-title">THE<br><span>VAULT</span></h1>
     <p class="vault-gate-sub">NOT EVERYTHING MAKES IT HERE.<br>ONLY THE ONES THAT SHOULDN'T EXIST — BUT DO.</p>
     <div class="vault-count-row">
@@ -797,7 +824,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
   <div class="vault-inner" id="vaultInner">
     <div class="vault-header">
       <div class="vault-header-left">
-        <p>// FADE · VAULT DROPS</p>
+        <p>// RANG · VAULT DROPS</p>
         <h2>LIMITED<br>ARCHIVE</h2>
       </div>
       <div class="vault-header-right">
@@ -809,7 +836,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
 
     <div class="vault-notice">
       <span class="vault-notice-icon">⬡</span>
-      <div class="vault-notice-text">VAULT PIECES ARE MADE IN SINGLE-RUN QUANTITIES ONLY. EVERY ITEM IS INDIVIDUALLY NUMBERED. ONCE A DROP SELLS OUT, IT IS PERMANENTLY RETIRED FROM THE FADE CATALOGUE.</div>
+      <div class="vault-notice-text">VAULT PIECES ARE MADE IN SINGLE-RUN QUANTITIES ONLY. EVERY ITEM IS INDIVIDUALLY NUMBERED. ONCE A DROP SELLS OUT, IT IS PERMANENTLY RETIRED FROM THE RANG CATALOGUE.</div>
     </div>
 
     <div class="vault-grid" id="vaultGrid"></div>
@@ -827,6 +854,111 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
   </div>
 
 </div>
+
+<!-- VAULT PRODUCT PAGE -->
+<div class="page vpdp" id="pg-vpdp">
+
+  <!-- TOP NAV BAR -->
+  <div class="vpdp-topbar">
+    <button class="vpdp-back" onclick="closeVPDP()">BACK TO VAULT</button>
+    <div class="vpdp-topbar-brand">RANG · VAULT</div>
+    <div></div>
+  </div>
+
+  <!-- MAIN GRID -->
+  <div class="vpdp-wrap">
+
+    <!-- LEFT: GALLERY -->
+    <div class="vpdp-gallery">
+      <div id="vpdp-img-wrap">
+        <div class="vpdp-gallery-placeholder" id="vpdp-placeholder">RANG</div>
+      </div>
+      <div class="vpdp-thumbs" id="vpdp-thumbs" style="display:none"></div>
+      <div class="vpdp-badge-pos" id="vpdp-badge"></div>
+    </div>
+
+    <!-- RIGHT: INFO -->
+    <div class="vpdp-info">
+
+      <!-- EDITION + NAME + PRICE -->
+      <div class="vpdp-edition" id="vpdp-edition"></div>
+      <div class="vpdp-name" id="vpdp-name"></div>
+      <div class="vpdp-price" id="vpdp-price"></div>
+
+      <!-- PIECES BAR -->
+      <div class="vpdp-pcs-row">
+        <span class="vpdp-pcs-label" id="vpdp-pcs-label"></span>
+        <span class="vpdp-pcs-pct" id="vpdp-pcs-pct"></span>
+      </div>
+      <div class="vpdp-bar-track"><div class="vpdp-bar-fill" id="vpdp-bar"></div></div>
+
+      <!-- DESC -->
+      <div class="vpdp-desc" id="vpdp-desc"></div>
+
+      <div class="vpdp-divider"></div>
+
+      <!-- SIZE SECTION -->
+      <div class="vpdp-size-head">
+        <div class="vpdp-label">SELECT SIZE</div>
+        <button class="vpdp-sg-link" onclick="vpdpShowSG()">SIZE GUIDE ↗</button>
+      </div>
+      <div class="vpdp-sizes" id="vpdp-sizes"></div>
+      <div class="vpdp-err" id="vpdp-err">⚠ PLEASE SELECT A SIZE FIRST</div>
+
+      <!-- QTY -->
+      <div class="vpdp-label" style="margin-top:1.2rem">QUANTITY</div>
+      <div class="vpdp-qty-row">
+        <button class="vpdp-qty-btn" onclick="vpdpChangeQty(-1)">−</button>
+        <div class="vpdp-qty-val" id="vpdp-qty">1</div>
+        <button class="vpdp-qty-btn" onclick="vpdpChangeQty(1)">+</button>
+      </div>
+
+      <!-- ADD TO BAG -->
+      <button class="vpdp-atc" id="vpdp-atc" onclick="vpdpAddToCart()">ADD TO BAG</button>
+      <div class="vpdp-guarantee">⬡ Final sale · Individually numbered · Never restocked</div>
+
+      <!-- ACCORDIONS -->
+      <div class="vpdp-acc">
+        <div class="vpdp-acc-item">
+          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>PRODUCT DETAILS</span><span>▾</span></button>
+          <div class="vpdp-acc-body" id="vpdp-details-body"></div>
+        </div>
+        <div class="vpdp-acc-item">
+          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>FABRIC & CARE</span><span>▾</span></button>
+          <div class="vpdp-acc-body" id="vpdp-fabric"></div>
+        </div>
+        <div class="vpdp-acc-item">
+          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>VAULT POLICY</span><span>▾</span></button>
+          <div class="vpdp-acc-body">All vault pieces are final sale. No returns, no exchanges. Each piece is individually numbered and permanently retired once sold out.</div>
+        </div>
+        <div class="vpdp-acc-item">
+          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>SHIPPING</span><span>▾</span></button>
+          <div class="vpdp-acc-body">Vault orders ship within 3–5 business days. Each order is packed and sealed individually. Tracking provided via email once dispatched.</div>
+        </div>
+      </div>
+
+      <div class="vpdp-numbered" id="vpdp-numbered"></div>
+    </div>
+  </div>
+
+  <!-- VAULT SIZE GUIDE MODAL (per product category) -->
+  <div class="vpdp-sg-overlay" id="vpdpSGOverlay" onclick="vpdpCloseSG()">
+    <div class="vpdp-sg-box" onclick="event.stopPropagation()">
+      <button class="vpdp-sg-close" onclick="vpdpCloseSG()">✕ CLOSE</button>
+      <p style="font-family:var(--fm);font-size:.48rem;letter-spacing:.3em;color:var(--rust);margin-bottom:.4rem">// FIT REFERENCE</p>
+      <h3 class="vpdp-sg-title" id="vpdp-sg-title">SIZE GUIDE</h3>
+      <p style="font-family:var(--fm);font-size:.52rem;color:rgba(240,236,228,.4);letter-spacing:.08em;margin-bottom:1.5rem">All measurements in cm. Measure your body, not the garment.</p>
+      <div id="vpdp-sg-table"></div>
+      <p style="font-family:var(--fm);font-size:.48rem;letter-spacing:.1em;color:rgba(240,236,228,.3);line-height:1.9;margin-top:1.2rem">
+        ▸ Vault pieces are cut oversized — size down for a slimmer fit.<br>
+        ▸ Measurements are of the garment laid flat.<br>
+        ▸ ±1–2cm variation is normal across hand-finished pieces.
+      </p>
+    </div>
+  </div>
+
+</div>
+
 
 <!-- CART -->
 <div class="cart-overlay" id="cOverlay" onclick="toggleCart()"></div>
@@ -880,7 +1012,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
   </section>
   <section class="sec" style="padding-left:0;padding-right:0;background:var(--bg)">
     <div style="padding:0 3rem;margin-bottom:2.5rem">
-      <p class="sec-label">// Lookbook UG26</p>
+      <p class="sec-label">// Lookbook RANG</p>
       <h2 class="sec-title">CONCRETE ROOTS</h2>
     </div>
     <div class="lbook-scroll" id="lookbook-scroll"></div>
@@ -898,7 +1030,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
 <!-- SHOP -->
 <div class="page" id="pg-shop">
   <div class="shop-hero"><div class="shop-hero-inner">
-    <p class="sec-label" style="color:rgba(181,69,27,.7)">// UG26 Collection</p>
+    <p class="sec-label" style="color:rgba(181,69,27,.7)">// RANG Collection</p>
     <h1 class="sec-title" style="color:#f5f1ea;font-size:clamp(2.5rem,5vw,5rem)">THE FULL DROP</h1>
     <p style="font-size:.9rem;font-weight:300;color:rgba(245,241,234,.55)">Limited pieces. Designed in Chennai. Worn everywhere.</p>
   </div></div>
@@ -908,7 +1040,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     <button class="flt" onclick="filterProd('tee',this)">TEES</button>
     <button class="flt" onclick="filterProd('cargo',this)">CARGOS</button>
   </div>
-  <div style="padding:2rem 3rem;background:var(--bg)"><div class="grid-3" id="shop-grid"></div></div>
+  <div class="shop-grid-wrap"><div class="grid-3" id="shop-grid"></div></div>
   <div class="nl-wrap">
     <div class="nl-inner">
       <p class="sec-label" style="color:rgba(181,69,27,.7)">// Never Miss a Drop</p>
@@ -1022,11 +1154,11 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     <div class="about-hero-in">
       <p class="sec-label" style="color:rgba(181,69,27,.7)">// Who We Are</p>
       <h1 class="sec-title" style="color:#f5f1ea;font-size:clamp(2.5rem,5vw,5rem)">BORN FROM THE STREETS</h1>
-      <p style="font-size:.9rem;font-weight:300;color:rgba(245,241,234,.6);margin-bottom:1rem">FADE started in Chennai with a clear mission: make streetwear that speaks the language of Indian cities.</p>
+      <p style="font-size:.9rem;font-weight:300;color:rgba(245,241,234,.6);margin-bottom:1rem">RANG started in Chennai with a clear mission: make streetwear that speaks the language of Indian cities.</p>
       <button class="btn-p" style="margin-top:2rem" onclick="goPage('shop')">SHOP THE COLLECTION</button>
     </div>
     <div class="about-cards">
-      <div class="ab-c1"><div class="ab-text">UG</div></div>
+      <div class="ab-c1"><div class="ab-text">RANG</div></div>
       <div class="ab-c2"><div class="ab-text">26</div></div>
     </div>
   </div>
@@ -1042,7 +1174,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
       <h2 class="sec-title" style="font-size:2.2rem;margin-bottom:1.2rem">FROM ONE ROOM TO EVERY CITY</h2>
       <p>It started with frustration. We were tired of paying premium prices for brands that didn't understand the Indian street.</p>
       <p>In 2025, we set up in Chennai with a clear mission: make streetwear that speaks the language of Indian cities.</p>
-      <p>FADE ships pan-India. Heavy fabrics, real stories, real streets.</p>
+      <p>RANG ships pan-India. Heavy fabrics, real stories, real streets.</p>
     </div>
     <div>
       <p class="sec-label">// Our Values</p>
@@ -1079,7 +1211,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     <div class="contact-sidebar">
       <p class="sec-label">// Reach Us</p>
       <h3 style="font-family:var(--fd);font-size:2rem;letter-spacing:.06em;margin-bottom:2rem">GET IN TOUCH</h3>
-      <div class="contact-detail"><div class="contact-icon">@</div><div><div class="contact-lbl">Email</div><div class="contact-val">—</div></div></div>
+      <div class="contact-detail" style="display:none"><div class="contact-icon">@</div><div><div class="contact-lbl">Email</div><div class="contact-val">—</div></div></div>
       <div class="contact-detail"><div class="contact-icon">◷</div><div><div class="contact-lbl">Hours</div><div class="contact-val">Mon – Fri: 10am – 7pm IST</div></div></div>
       <div class="contact-socials">
         <a class="soc-btn" href="https://www.instagram.com/urbangrain.in?igsh=MTF2bXJ5eW92ZmNiaQ==" target="_blank">INSTAGRAM</a>
@@ -1219,7 +1351,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     <div class="ok-icon">✓</div>
     <h2 class="ok-title">ORDER PLACED!</h2>
     <p class="ok-sub">Payment successful. Your order is confirmed and being packed.</p>
-    <p class="ok-id" id="okId">ORDER #FADE-000000</p>
+    <p class="ok-id" id="okId">ORDER #RANG-000000</p>
     <button class="btn-p" onclick="goPage('account')">VIEW MY ORDERS</button>
     <button class="btn-o" style="margin-left:1rem;margin-top:.8rem" onclick="goPage('home')">BACK TO HOME</button>
   </div>
@@ -1232,7 +1364,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     <p style="font-family:var(--fm);font-size:.58rem;color:var(--grain);letter-spacing:.08em;margin-bottom:2rem">All measurements in centimetres (cm). Measure your body, not the garment.</p>
     <div id="sg-table-wrap"></div>
     <p style="font-family:var(--fm);font-size:.52rem;letter-spacing:.1em;color:var(--grain);line-height:1.8;margin-top:1.5rem">
-      ▸ All UG pieces are cut oversized — if you want a slimmer fit, size down.<br>
+      ▸ All RANG pieces are cut oversized — if you want a slimmer fit, size down.<br>
       ▸ Measurements are of the garment laid flat.<br>
       ▸ Slight variation of ±1–2cm is normal across pieces.
     </p>
@@ -1241,7 +1373,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
 <footer>
   <div class="footer-top">
     <div>
-      <span class="footer-logo" onclick="goPage('home')">FADE</span>
+      <span class="footer-logo" onclick="goPage('home')">RANG</span>
       <p class="footer-tagline">Streetwear built for the city. Limited drops. Real quality. Made in India.</p>
     </div>
     <div class="footer-col"><h4>Shop</h4><ul>
@@ -1260,7 +1392,7 @@ footer{background:var(--mud);padding:4.5rem 3rem 2rem;border-top:1px solid rgba(
     </ul></div>
   </div>
   <div class="footer-bottom">
-    <p class="footer-copy">© 2026 FADE. ALL RIGHTS RESERVED.</p>
+    <p class="footer-copy">© 2026 RANG. ALL RIGHTS RESERVED.</p>
     <div class="footer-links">
       <a onclick="openPol('refund')">Returns Policy</a>
       <a onclick="openPol('privacy')">Privacy</a>
@@ -1343,7 +1475,7 @@ var PRODS=[];
 var curFilter='all';
 var FALLBACK=[
   {id:1,name:'Concrete Roots Hoodie',cat:'hoodie',price:2299,old:2899,tag:'NEW',clr:'CHARCOAL',desc:'Our signature heavyweight hoodie. Dropped shoulders, kangaroo pocket, ribbed cuffs.',oos:['XS'],image_url:null,images:[],colors:[]},
-  {id:2,name:'Grain Oversized Tee',cat:'tee',price:1199,old:null,tag:'HOT',clr:'RUST/BLACK',desc:'280gsm oversized fit tee. Screen-printed UG graphic on the chest.',oos:['XXL'],image_url:null,images:[],colors:[]},
+  {id:2,name:'Grain Oversized Tee',cat:'tee',price:1199,old:null,tag:'HOT',clr:'RUST/BLACK',desc:'280gsm oversized fit tee. Screen-printed RANG graphic on the chest.',oos:['XXL'],image_url:null,images:[],colors:[]},
   {id:3,name:'Asphalt Cargo Pants',cat:'cargo',price:3499,old:3999,tag:'NEW',clr:'OLIVE',desc:'6-pocket cargo in heavy cotton twill.',oos:[],image_url:null,images:[],colors:[]},
   {id:4,name:'Trust Your Cardiac Compass T-Shirt',cat:'tee',price:1999,old:null,tag:'NEW',clr:'BLACK/WHITE',desc:'Heavy 220gsm T-shirt with dropped shoulders.',oos:[],image_url:null,images:[],colors:[]},
 ];
@@ -1362,7 +1494,7 @@ function mapRow(p){
 function getColorHex(n){var m={black:'#1a1410',cream:'#f0ead8',rust:'#b5451b',olive:'#5a6040',white:'#f5f5f5',grey:'#888888',gray:'#888888',navy:'#1a1f3a',brown:'#5c3a1e',charcoal:'#2d2d2d',bone:'#e8dcc8',green:'#3a6040',red:'#c0392b',blue:'#2c5f8a',pink:'#e8a0a0',yellow:'#e8c840',orange:'#e87820',purple:'#6a3a8a'};return m[n.toLowerCase().trim()]||'#9e8e7e';}
 function buildColorDots(p){if(p.colors&&p.colors.length)return p.colors.map(function(n){return{name:n,hex:getColorHex(n)};});var parts=(p.clr||'').split('/').map(function(s){return s.trim();}).filter(Boolean);return parts.length?parts.map(function(n){return{name:n,hex:getColorHex(n)};}):[{name:'Black',hex:'#1a1410'}];}
 
-function prodImg(p){if(p.image_url)return'<img src="'+p.image_url+'" alt="'+p.name+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" onerror="this.parentElement.innerHTML=\'<div class=prod-img-text>FADE</div>\'"/>';return'<div class="prod-img-text">FADE</div>';}
+function prodImg(p){if(p.image_url)return'<img src="'+p.image_url+'" alt="'+p.name+'" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:top center;display:block;" onerror="this.parentElement.innerHTML=\'<div class=prod-img-text>RANG</div>\'"/>';return'<div class="prod-img-text">RANG</div>';}
 function prodCard(p){
   var sid=String(p.id);
   return'<div class="prod-card" onclick="openProd(\''+sid+'\')">'
@@ -1383,7 +1515,7 @@ function renderLookbook(){
   if(!list.length)list=PRODS;
   el.innerHTML=list.slice(0,8).map(function(p){
     return'<div class="look" onclick="openProd('+p.id+')">'
-      +(p.image_url?'<img src="'+p.image_url+'" alt="'+p.name+'" onerror="this.style.display=\'none\'"/><div class="look-overlay"></div>':'<div class="look-num">UG</div>')
+      +(p.image_url?'<img src="'+p.image_url+'" alt="'+p.name+'" onerror="this.style.display=\'none\'"/><div class="look-overlay"></div>':'<div class="look-num">RANG</div>')
       +'<div class="look-tag">'+p.cat.toUpperCase()+' / '+p.name+'</div></div>';
   }).join('');
 }
@@ -1423,12 +1555,12 @@ function buildSlider(images){
   var next=document.getElementById('sliderNext');
   if(!track)return;
   if(!images.length){
-    track.innerHTML='<div class="slide"><div class="slide-placeholder">FADE</div></div>';
+    track.innerHTML='<div class="slide"><div class="slide-placeholder">RANG</div></div>';
     if(dots)dots.innerHTML='';if(count)count.textContent='';
     if(prev)prev.style.display='none';if(next)next.style.display='none';return;
   }
   track.innerHTML=images.map(function(url){
-    return'<div class="slide"><img src="'+url+'" alt="product" onerror="this.parentElement.innerHTML=\'<div class=slide-placeholder>FADE</div>\'"/></div>';
+    return'<div class="slide"><img src="'+url+'" alt="product" onerror="this.parentElement.innerHTML=\'<div class=slide-placeholder>RANG</div>\'"/></div>';
   }).join('');
   if(dots)dots.innerHTML=images.map(function(_,i){return'<div class="slider-dot'+(i===0?' active':'')+'" onclick="slideTo('+i+')"></div>';}).join('');
   if(count)count.textContent=images.length>1?'1 / '+images.length:'';
@@ -1448,7 +1580,7 @@ function slideMove(dir){sliderIdx=Math.max(0,Math.min(sliderImages.length-1,slid
 function slideTo(i){sliderIdx=i;updateSlider();}
 
 /* ═══════════ STATE ═══════════ */
-var cart=[],shipCost=99,shipMethod='Standard Delivery',payMethod='card',discount=0;
+var cart=[],shipCost=99,shipMethod='Standard Delivery',payMethod='card',discount=0,promoCode='';
 var curFilter='all',prevPage='shop';
 var pdpState={prod:null,size:null,qty:1,color:0,colorName:'Black'};
 var currentUser=null;
@@ -1458,8 +1590,8 @@ async function initAuth(){var u=await sbGetSession();if(u)await afterLogin(u);}
 async function afterLogin(user){
   currentUser=user;
   document.getElementById('btnLogin').style.display='none';
-  document.getElementById('btnAccount').style.display='block';
-  document.getElementById('btnLogout').style.display='block';
+  document.getElementById('btnAccount').style.display='flex';
+  document.getElementById('btnLogout').style.display='flex';
   document.getElementById('mobAuth').textContent='My Account';
   document.getElementById('accEmailDisp').textContent=user.email||'';
   document.getElementById('pEmail').value=user.email||'';
@@ -1484,7 +1616,7 @@ async function afterLogin(user){
 }
 function afterLogout(){
   currentUser=null;
-  document.getElementById('btnLogin').style.display='block';
+  document.getElementById('btnLogin').style.display='flex';
   document.getElementById('btnAccount').style.display='none';
   document.getElementById('btnLogout').style.display='none';
   document.getElementById('mobAuth').textContent='Login / Sign Up';
@@ -1493,9 +1625,11 @@ function openAuth(m){
   document.getElementById('fmLogin').style.display=m==='login'?'block':'none';
   document.getElementById('fmSignup').style.display=m==='signup'?'block':'none';
   document.getElementById('fmForgot').style.display=m==='forgot'?'block':'none';
+  document.getElementById('fmReset').style.display=m==='reset'?'block':'none';
   document.getElementById('lErr').style.display='none';
   document.getElementById('sErr').style.display='none';
   document.getElementById('fErr').style.display='none';
+  document.getElementById('rErr').style.display='none';
   document.getElementById('authModal').classList.add('open');
 }
 function closeAuth(){document.getElementById('authModal').classList.remove('open');}
@@ -1525,22 +1659,49 @@ async function doSignup(){
   if(r.user&&r.user.id)await sbUpsert('customers',{id:r.user.id,email:email,full_name:name,phone:phone});
   document.getElementById('sErr').style.display='none';
   closeAuth();
-  if(r.confirmed){await afterLogin(r.user);showToast('Welcome to FADE, '+name.split(' ')[0]+'!');}
+  if(r.confirmed){await afterLogin(r.user);showToast('Welcome to RANG, '+name.split(' ')[0]+'!');}
   else showToast('Account created! Check your email to verify.');
 }
 
+function siteOrigin(){return location.origin.indexOf('http')===0?location.origin:'https://fade07.netlify.app';}
 async function doForgotPassword(){
   var email=document.getElementById('fEmail').value.trim();
   if(!email){showErr('fErr','Please enter your email.');return;}
   if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)){showErr('fErr','Please enter a valid email address.');return;}
   showErr('fErr','Sending reset link...','info');
-  try{
-    var r=await _sb.auth.resetPasswordForEmail(email,{redirectTo:'https://fade07.netlify.app/index.html'});
-    if(r.error){showErr('fErr',r.error.message||'Failed to send. Please try again.');return;}
-    closeAuth();
-    showToast('✓ Reset link sent — check your inbox (and spam folder).');
-  }catch(e){
-    showErr('fErr','Something went wrong. Please try again.');
+  var x=await sbFetch(SB_URL+'/auth/v1/recover?redirect_to='+encodeURIComponent(siteOrigin()+'/'),{method:'POST',headers:sbH(),body:JSON.stringify({email:email})});
+  if(!x.ok){
+    var m=(x.data&&(x.data.msg||x.data.message||x.data.error_description))||'Could not send. Please try again.';
+    if(x.status===429)m='Too many tries. Please wait a minute.';
+    showErr('fErr',m);return;
+  }
+  closeAuth();
+  showToast('Reset link sent. Check your inbox and spam.');
+}
+var RESET_TOKEN=null;
+async function doResetPassword(){
+  var p1=document.getElementById('rPass').value,p2=document.getElementById('rPass2').value;
+  if(!p1||p1.length<6){showErr('rErr','Password must be at least 6 characters.');return;}
+  if(p1!==p2){showErr('rErr','Passwords do not match.');return;}
+  if(!RESET_TOKEN){showErr('rErr','Link expired. Please request a new reset link.');return;}
+  showErr('rErr','Saving...','info');
+  var x=await sbFetch(SB_URL+'/auth/v1/user',{method:'PUT',headers:{'apikey':SB_KEY,'Authorization':'Bearer '+RESET_TOKEN,'Content-Type':'application/json'},body:JSON.stringify({password:p1})});
+  if(!x.ok){showErr('rErr',(x.data&&(x.data.msg||x.data.message))||'Could not save. Request a new link.');return;}
+  RESET_TOKEN=null;
+  document.getElementById('rPass').value='';document.getElementById('rPass2').value='';
+  closeAuth();
+  showToast('Password changed. Please sign in.');
+  setTimeout(function(){openAuth('login');},900);
+}
+function checkResetLink(){
+  var h=location.hash||'';
+  if(h.indexOf('access_token=')>-1&&h.indexOf('type=recovery')>-1){
+    var m=h.match(/access_token=([^&]+)/);
+    if(m){RESET_TOKEN=decodeURIComponent(m[1]);history.replaceState(null,'',location.pathname+location.search);openAuth('reset');}
+  }else if(h.indexOf('error_code=otp_expired')>-1||h.indexOf('error=access_denied')>-1){
+    history.replaceState(null,'',location.pathname+location.search);
+    showToast('That link expired. Please ask for a new one.');
+    openAuth('forgot');
   }
 }
 async function doLogout(){await sbSignOut();afterLogout();goPage('home');showToast('Logged out.');}
@@ -1641,12 +1802,12 @@ function openProd(id){
   loadReviews(id);
   document.querySelectorAll('.page,.pdp').forEach(function(pg){pg.classList.remove('active');});
   document.getElementById('pg-product').classList.add('active');
-  window.scrollTo(0,0);setNavActive('');
+  window.scrollTo({top:0,left:0,behavior:'instant'});setNavActive('');
 }
 function goBackPDP(){
   document.querySelectorAll('.page,.pdp').forEach(function(pg){pg.classList.remove('active');});
   var t=document.getElementById('pg-'+prevPage)||document.getElementById('pg-shop');
-  t.classList.add('active');window.scrollTo(0,0);setNavActive(prevPage);
+  t.classList.add('active');window.scrollTo({top:0,left:0,behavior:'instant'});setNavActive(prevPage);
 }
 function selSize(b,s){document.querySelectorAll('.size-btn').forEach(function(x){x.classList.remove('selected');});b.classList.add('selected');pdpState.size=s;document.getElementById('pdp-size-err').style.display='none';}
 function selColor(i,n,el){pdpState.color=i;pdpState.colorName=n;document.getElementById('pdp-clr-name').textContent=n;document.querySelectorAll('.color-dot').forEach(function(d){d.classList.remove('selected');d.style.borderColor='transparent';});if(el){el.classList.add('selected');el.style.borderColor='var(--rust)';}}
@@ -1719,7 +1880,7 @@ function updateCart(){
   var body=document.getElementById('cBody');
   if(!cart.length){body.innerHTML='<div class="cart-empty-msg">YOUR BAG IS EMPTY</div>';return;}
   body.innerHTML=cart.map(function(i){
-    var imgHtml=i.image_url?'<img src="'+i.image_url+'" style="width:100%;height:100%;object-fit:contain;object-position:center;" onerror="this.style.display=\'none\'"/>':'FADE';
+    var imgHtml=i.image_url?'<img src="'+i.image_url+'" style="width:100%;height:100%;object-fit:contain;object-position:center;" onerror="this.style.display=\'none\'"/>':'RANG';
     return'<div class="cart-item"><div class="ci-img">'+imgHtml+'</div><div class="ci-detail"><div class="ci-name">'+i.name+'</div><div class="ci-meta">'+i.size+' · '+i.colorName+'</div><div class="ci-price">₹'+(i.price*i.qty).toLocaleString('en-IN')+'</div><div class="ci-qty"><button class="qty-btn" onclick="changeQty(\''+i.key+'\',-1)">−</button><span class="qty-num">'+i.qty+'</span><button class="qty-btn" onclick="changeQty(\''+i.key+'\',1)">+</button><button class="ci-remove" onclick="removeFromCart(\''+i.key+'\')">REMOVE</button></div></div></div>';
   }).join('');
 }
@@ -1751,12 +1912,12 @@ function showCheckoutForLoggedIn(){
 
 function populateSummary(){
   var sub=cart.reduce(function(s,i){return s+i.price*i.qty;},0);
-  discount=0;
+  discount=0;promoCode="";
   /* auto free shipping */
   shipCost=sub>=1299?0:99;
   var el=document.getElementById('ordItems');
   if(el)el.innerHTML=cart.map(function(i){
-    var imgHtml=i.image_url?'<img src="'+i.image_url+'" style="width:100%;height:100%;object-fit:contain;object-position:center;background:var(--bg2);" onerror="this.style.display=\'none\'"/>':'FADE';
+    var imgHtml=i.image_url?'<img src="'+i.image_url+'" style="width:100%;height:100%;object-fit:contain;object-position:center;background:var(--bg2);" onerror="this.style.display=\'none\'"/>':'RANG';
     return'<div class="ord-item"><div class="ord-item-img">'+imgHtml+'<div class="ord-qty-badge">'+i.qty+'</div></div><div style="flex:1;padding:.1rem 0"><div class="ord-item-name">'+i.name+'</div><div class="ord-item-meta">'+i.size+' · '+i.colorName+'</div></div><div class="ord-item-price">₹'+(i.price*i.qty).toLocaleString('en-IN')+'</div></div>';
   }).join('');
   updateTotals(sub);
@@ -1784,9 +1945,9 @@ function switchPay(type,btn){document.querySelectorAll('.pay-tab').forEach(funct
 function applyPromo(){
   var code=document.getElementById('promoInp').value.trim().toUpperCase();
   var sub=cart.reduce(function(s,i){return s+i.price*i.qty;},0);
-  if(code==='GRAIN10'){discount=Math.round(sub*.1);showToast('10% discount applied!');}
-  else if(code==='URBAN200'){discount=200;showToast('₹200 discount applied!');}
-  else{discount=0;showToast('Invalid promo code.');}
+  if(code==='GRAIN10'){discount=Math.round(sub*.1);promoCode=code;showToast('10% discount applied!');}
+  else if(code==='URBAN200'){discount=200;promoCode=code;showToast('₹200 discount applied!');}
+  else{discount=0;promoCode='';showToast('Invalid promo code.');}
   updateTotals(sub);
 }
 
@@ -1812,7 +1973,7 @@ async function placeOrder(){
   if(!a1){showToast('Please enter your address.');document.getElementById('co-a1').focus();return;}
   if(!city){showToast('Please enter your city.');document.getElementById('co-cy').focus();return;}
   if(!pin||pin.length!==6){showToast('Please enter a valid 6-digit PIN code.');document.getElementById('co-pi').focus();return;}
-  var orderId='FADE-'+Math.floor(100000+Math.random()*900000);
+  var orderId='RANG-'+Math.floor(100000+Math.random()*900000);
   var name=(fn+' '+ln).trim();
   /* preview mode */
   if(IS_PREVIEW){
@@ -1832,7 +1993,7 @@ async function placeOrder(){
     var r=await fetch('/.netlify/functions/create-order',{
       method:'POST',
       headers:{'Content-Type':'application/json'},
-      body:JSON.stringify({cartItems:cartItems,shipCost:shipCost,discount:discount,receipt:orderId})
+      body:JSON.stringify({cartItems:cartItems,promo:promoCode,receipt:orderId})
     });
     serverResp=await r.json();
     if(!r.ok||serverResp.error){showToast('Order error: '+(serverResp.error||'Please try again.'));return;}
@@ -1844,7 +2005,7 @@ async function placeOrder(){
     order_id:serverResp.order_id,
     amount:serverTotal*100,
     currency:'INR',
-    name:'FADE',description:'Order '+orderId,
+    name:'RANG',description:'Order '+orderId,
     prefill:{name:name,email:email,contact:phone},
     notes:{order_id:orderId},theme:{color:'#b5451b'},
     modal:{ondismiss:function(){showToast('Payment cancelled.');}},
@@ -1858,7 +2019,7 @@ async function placeOrder(){
       if(wrapEl)wrapEl.classList.remove('visible');
       document.getElementById('orderOk').style.display='block';
       document.getElementById('okId').textContent='ORDER #'+orderId;
-      cart=[];updateCart();
+      cart=[];discount=0;promoCode='';updateCart();
       showToast(waybill?'Order confirmed! AWB: '+waybill:'Payment successful! Order confirmed. ✓');
     }
   };
@@ -1871,7 +2032,7 @@ function setNavActive(page){}
 function goPage(page){
   document.querySelectorAll('.page,.pdp').forEach(function(p){p.classList.remove('active');});
   var el=document.getElementById('pg-'+page);if(el)el.classList.add('active');
-  setNavActive(page);window.scrollTo(0,0);
+  setNavActive(page);window.scrollTo({top:0,left:0,behavior:'instant'});
   if(page==='shop'){loadProducts();}
   if(page==='home')renderHome();
   if(page==='account')loadOrders();
@@ -1882,7 +2043,7 @@ function switchAccTab(tab,btn){document.querySelectorAll('.acc-tab').forEach(fun
 function toggleMob(){document.getElementById('mobMenu').classList.toggle('open');}
 
 /* ═══════════ FORMS ═══════════ */
-async function handleNL(e){e.preventDefault();var em=e.target.querySelector('input[type=email]').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showToast('Please enter a valid email address.');return;}await sbUpsert('newsletter_subscribers',{email:em});showToast("You're in! Welcome to the FADE fam.");e.target.reset();}
+async function handleNL(e){e.preventDefault();var em=e.target.querySelector('input[type=email]').value.trim();if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(em)){showToast('Please enter a valid email address.');return;}await sbUpsert('newsletter_subscribers',{email:em});showToast("You're in! Welcome to the RANG fam.");e.target.reset();}
 async function handleContact(e){
   e.preventDefault();
   await sbInsert('contact_messages',{name:document.getElementById('cf-fn').value+' '+document.getElementById('cf-ln').value,email:document.getElementById('cf-em').value,subject:document.getElementById('cf-sub').value,message:document.getElementById('cf-msg').value});
@@ -1973,7 +2134,7 @@ function renderVault(){
     var imgSrc=d.image_url||(d.images&&d.images.length?d.images[0]:null);
     var imgHtml=imgSrc
       ?'<img src="'+imgSrc+'" class="vault-card-img" alt="'+d.name+'" onerror="this.style.display=\'none\'"/>'
-      :'<div class="vault-card-placeholder">FADE</div>';
+      :'<div class="vault-card-placeholder">RANG</div>';
 
     var btnLabel=d.status==='sold'?'SOLD OUT — ARCHIVED':d.status==='coming'?'DROP INCOMING':'VIEW DROP';
     var btnClass=d.status!=='live'?'vault-card-btn disabled':'vault-card-btn';
@@ -2049,7 +2210,7 @@ function openVPDP(id){
       }).join('');
     }else{thumbWrap.style.display='none';}
   }else{
-    wrap.innerHTML='<div class="vpdp-gallery-placeholder">UG</div>';
+    wrap.innerHTML='<div class="vpdp-gallery-placeholder">RANG</div>';
     thumbWrap.style.display='none';
   }
 
@@ -2085,14 +2246,14 @@ function openVPDP(id){
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   document.getElementById('pg-vpdp').classList.add('active');
   setNavActive('vault');
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 
 function closeVPDP(){
   document.querySelectorAll('.page').forEach(function(p){p.classList.remove('active');});
   document.getElementById('pg-vault').classList.add('active');
   setNavActive('vault');
-  window.scrollTo(0,0);
+  window.scrollTo({top:0,left:0,behavior:'instant'});
 }
 
 function vpdpShowSG(){
@@ -2195,7 +2356,7 @@ function doSearch(q){
   }).join('');
 }
 
-/* ═══ FADE INTRO ANIMATION ═══ */
+/* ═══ RANG INTRO ANIMATION ═══ */
 (function(){
   var intro=document.getElementById('fade-intro');
   if(!intro)return;
@@ -2239,8 +2400,8 @@ function openVQS(id){
   /* image */
   var imgEl=document.getElementById('vqs-img');
   imgEl.innerHTML=d.image_url
-    ?'<img src="'+d.image_url+'" alt="'+d.name+'" onerror="this.parentElement.innerHTML=\'<div class=vqs-img-placeholder>UG</div>\'"/>'
-    :'<div class="vqs-img-placeholder">UG</div>';
+    ?'<img src="'+d.image_url+'" alt="'+d.name+'" onerror="this.parentElement.innerHTML=\'<div class=vqs-img-placeholder>RANG</div>\'"/>'
+    :'<div class="vqs-img-placeholder">RANG</div>';
 
   /* sizes — use oos array from drop if present, else all sizes available */
   var oos=d.oos||[];
@@ -2470,122 +2631,19 @@ function showToast(msg){var t=document.getElementById('toast');if(!t)return;t.te
 /* ═══════════ INIT ═══════════ */
 document.addEventListener('DOMContentLoaded',function(){
   var te=document.getElementById('tickerEl');
-  if(te){var items=['NEW DROP — FADE','FREE SHIPPING OVER ₹1299','FADE SS26 COLLECTION','MADE IN INDIA'];var all=items.concat(items).map(function(t){return'<span class="tick-item">'+t+'</span>';}).join('');te.innerHTML=all+all;}
+  if(te){var items=['NEW DROP — RANG','FREE SHIPPING OVER ₹1299','RANG SS26 COLLECTION','MADE IN INDIA'];var all=items.concat(items).map(function(t){return'<span class="tick-item">'+t+'</span>';}).join('');te.innerHTML=all+all;}
   PRODS=FALLBACK;renderHome();renderShop('all');
   loadProducts();
+  checkResetLink();
   initAuth().then(function(){setTimeout(startRealtime,1500);});
 });
 </script>
-<!-- VAULT PRODUCT PAGE -->
-<div class="page vpdp" id="pg-vpdp">
-
-  <!-- TOP NAV BAR -->
-  <div class="vpdp-topbar">
-    <button class="vpdp-back" onclick="closeVPDP()">← BACK TO VAULT</button>
-    <div class="vpdp-topbar-brand">FADE · VAULT</div>
-    <div></div>
-  </div>
-
-  <!-- MAIN GRID -->
-  <div class="vpdp-wrap">
-
-    <!-- LEFT: GALLERY -->
-    <div class="vpdp-gallery">
-      <div id="vpdp-img-wrap">
-        <div class="vpdp-gallery-placeholder" id="vpdp-placeholder">FADE</div>
-      </div>
-      <div class="vpdp-thumbs" id="vpdp-thumbs" style="display:none"></div>
-      <div class="vpdp-badge-pos" id="vpdp-badge"></div>
-    </div>
-
-    <!-- RIGHT: INFO -->
-    <div class="vpdp-info">
-
-      <!-- EDITION + NAME + PRICE -->
-      <div class="vpdp-edition" id="vpdp-edition"></div>
-      <div class="vpdp-name" id="vpdp-name"></div>
-      <div class="vpdp-price" id="vpdp-price"></div>
-
-      <!-- PIECES BAR -->
-      <div class="vpdp-pcs-row">
-        <span class="vpdp-pcs-label" id="vpdp-pcs-label"></span>
-        <span class="vpdp-pcs-pct" id="vpdp-pcs-pct"></span>
-      </div>
-      <div class="vpdp-bar-track"><div class="vpdp-bar-fill" id="vpdp-bar"></div></div>
-
-      <!-- DESC -->
-      <div class="vpdp-desc" id="vpdp-desc"></div>
-
-      <div class="vpdp-divider"></div>
-
-      <!-- SIZE SECTION -->
-      <div class="vpdp-size-head">
-        <div class="vpdp-label">SELECT SIZE</div>
-        <button class="vpdp-sg-link" onclick="vpdpShowSG()">SIZE GUIDE ↗</button>
-      </div>
-      <div class="vpdp-sizes" id="vpdp-sizes"></div>
-      <div class="vpdp-err" id="vpdp-err">⚠ PLEASE SELECT A SIZE FIRST</div>
-
-      <!-- QTY -->
-      <div class="vpdp-label" style="margin-top:1.2rem">QUANTITY</div>
-      <div class="vpdp-qty-row">
-        <button class="vpdp-qty-btn" onclick="vpdpChangeQty(-1)">−</button>
-        <div class="vpdp-qty-val" id="vpdp-qty">1</div>
-        <button class="vpdp-qty-btn" onclick="vpdpChangeQty(1)">+</button>
-      </div>
-
-      <!-- ADD TO BAG -->
-      <button class="vpdp-atc" id="vpdp-atc" onclick="vpdpAddToCart()">ADD TO BAG</button>
-      <div class="vpdp-guarantee">⬡ Final sale · Individually numbered · Never restocked</div>
-
-      <!-- ACCORDIONS -->
-      <div class="vpdp-acc">
-        <div class="vpdp-acc-item">
-          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>PRODUCT DETAILS</span><span>▾</span></button>
-          <div class="vpdp-acc-body" id="vpdp-details-body"></div>
-        </div>
-        <div class="vpdp-acc-item">
-          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>FABRIC & CARE</span><span>▾</span></button>
-          <div class="vpdp-acc-body" id="vpdp-fabric"></div>
-        </div>
-        <div class="vpdp-acc-item">
-          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>VAULT POLICY</span><span>▾</span></button>
-          <div class="vpdp-acc-body">All vault pieces are final sale. No returns, no exchanges. Each piece is individually numbered and permanently retired once sold out.</div>
-        </div>
-        <div class="vpdp-acc-item">
-          <button class="vpdp-acc-head" onclick="toggleVPDPAcc(this)"><span>SHIPPING</span><span>▾</span></button>
-          <div class="vpdp-acc-body">Vault orders ship within 3–5 business days. Each order is packed and sealed individually. Tracking provided via email once dispatched.</div>
-        </div>
-      </div>
-
-      <div class="vpdp-numbered" id="vpdp-numbered"></div>
-    </div>
-  </div>
-
-  <!-- VAULT SIZE GUIDE MODAL (per product category) -->
-  <div class="vpdp-sg-overlay" id="vpdpSGOverlay" onclick="vpdpCloseSG()">
-    <div class="vpdp-sg-box" onclick="event.stopPropagation()">
-      <button class="vpdp-sg-close" onclick="vpdpCloseSG()">✕ CLOSE</button>
-      <p style="font-family:var(--fm);font-size:.48rem;letter-spacing:.3em;color:var(--rust);margin-bottom:.4rem">// FIT REFERENCE</p>
-      <h3 class="vpdp-sg-title" id="vpdp-sg-title">SIZE GUIDE</h3>
-      <p style="font-family:var(--fm);font-size:.52rem;color:rgba(240,236,228,.4);letter-spacing:.08em;margin-bottom:1.5rem">All measurements in cm. Measure your body, not the garment.</p>
-      <div id="vpdp-sg-table"></div>
-      <p style="font-family:var(--fm);font-size:.48rem;letter-spacing:.1em;color:rgba(240,236,228,.3);line-height:1.9;margin-top:1.2rem">
-        ▸ Vault pieces are cut oversized — size down for a slimmer fit.<br>
-        ▸ Measurements are of the garment laid flat.<br>
-        ▸ ±1–2cm variation is normal across hand-finished pieces.
-      </p>
-    </div>
-  </div>
-
-</div>
-
 <!-- VAULT QUICK-SHOP MODAL -->
 <div class="vqs-overlay" id="vqsOverlay" onclick="closeVQS()"></div>
 <div class="vqs-drawer" id="vqsDrawer">
   <div class="vqs-head">
     <div class="vqs-head-left">
-      <div class="vqs-img" id="vqs-img"><div class="vqs-img-placeholder">UG</div></div>
+      <div class="vqs-img" id="vqs-img"><div class="vqs-img-placeholder">RANG</div></div>
       <div>
         <div class="vqs-edition" id="vqs-edition"></div>
         <div class="vqs-name" id="vqs-name"></div>
